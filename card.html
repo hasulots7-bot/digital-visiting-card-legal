@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Visiting Card</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #f6f3fa;
+        color: #1f2430;
+        padding: 1.25rem 0.9rem 2.5rem;
+      }
+      .shell {
+        max-width: 460px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 28px;
+        overflow: hidden;
+        border: 1px solid #ede9f3;
+        box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+      }
+      .hero {
+        position: relative;
+        padding: 2rem 1.35rem 1.45rem;
+      }
+      .ribbon {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(115deg, #f8cc4b 0%, #ef7f62 34%, #d7459d 68%, #9435b1 100%);
+      }
+      .theme-modern .hero {
+        background: linear-gradient(155deg, #ffffff 0%, #fff9fc 62%, #f8f2ff 100%);
+        color: #1f2430;
+        border-bottom: 1px solid #eadcf4;
+      }
+      .theme-classic .hero {
+        background: linear-gradient(135deg, #0f1c3f 0%, #16295c 62%, #1d3575 100%);
+        color: #ffffff;
+        border-bottom: 2px solid #e2b144;
+      }
+      .theme-minimal .hero {
+        background: #ffffff;
+        color: #111827;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .theme-classic .ribbon {
+        background: linear-gradient(90deg, #f6d365, #e2b144, #b6831c);
+      }
+      .theme-minimal .ribbon {
+        background: #111827;
+        height: 4px;
+      }
+      .card-divider {
+        height: 1px;
+        margin: 1rem 0 0.85rem;
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .theme-modern .card-divider,
+      .theme-minimal .card-divider {
+        background: #e5e7eb;
+      }
+      .theme-modern .badge {
+        background: #faf2ff;
+        color: #9338b2;
+        border: 1px solid #ead6f8;
+      }
+      .theme-minimal .badge {
+        background: #f3f4f6;
+        color: #111827;
+        border: 1px solid #d1d5db;
+      }
+      .hero-lines {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        font-size: 0.86rem;
+      }
+      .hero-lines a {
+        color: inherit;
+        text-decoration: none;
+        opacity: 0.95;
+        word-break: break-word;
+      }
+      .identity {
+        display: flex;
+        align-items: center;
+        gap: 0.95rem;
+      }
+      .avatar {
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1.35rem;
+        background: linear-gradient(135deg, #e8789a, #6d35b0);
+        color: #ffffff;
+        border: 2.5px solid rgba(255, 255, 255, 0.6);
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.35rem;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+      .role {
+        margin: 0.25rem 0 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+        opacity: 0.9;
+      }
+      .badge {
+        display: inline-block;
+        margin-top: 0.45rem;
+        padding: 0.16rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .theme-sunset .badge {
+        background: #faf2ff;
+        color: #9338b2;
+        border: 1px solid #ead6f8;
+      }
+      .body {
+        padding: 1.25rem 1.35rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .actions-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+      }
+      .action-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.55rem 0.95rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 700;
+        border: 1px solid #e7ddf2;
+        background: #faf8fc;
+        color: #1f2430;
+      }
+      .action-pill.is-call {
+        background: #faf2ff;
+        color: #9338b2;
+        border-color: #ead6f8;
+      }
+      .action-pill.is-wa {
+        background: #ecfdf5;
+        color: #15803d;
+        border-color: #bbf7d0;
+      }
+      .details {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        font-size: 0.92rem;
+      }
+      .details li {
+        padding: 0.6rem 0.85rem;
+        border-radius: 14px;
+        background: #faf8fc;
+        border: 1px solid #ede9f3;
+        word-break: break-word;
+      }
+      .details strong {
+        display: block;
+        font-size: 0.75rem;
+        color: #6b7280;
+        margin-bottom: 0.12rem;
+      }
+      .save-btn {
+        width: 100%;
+        padding: 0.85rem 1.2rem;
+        border-radius: 999px;
+        border: none;
+        font: inherit;
+        font-weight: 700;
+        font-size: 0.96rem;
+        color: #ffffff;
+        background: linear-gradient(125deg, #e8789a 0%, #b847ad 50%, #6d35b0 100%);
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(147, 56, 178, 0.28);
+      }
+      .status-box {
+        padding: 2.5rem 1.5rem;
+        text-align: center;
+        color: #4b5563;
+      }
+      .footer-note {
+        text-align: center;
+        font-size: 0.76rem;
+        color: #9ca3af;
+        margin-top: 0.9rem;
+      }
+      .footer-note a {
+        color: #9338b2;
+        text-decoration: none;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="root" class="shell">
+      <div class="status-box">Loading visiting card…</div>
+    </main>
+    <p class="footer-note">
+      Powered by Digital Card · <a href="./privacy-policy.html">Privacy Policy</a>
+    </p>
+
+    <script>
+      const LABELS = {
+        en: {
+          personal: 'Personal Card',
+          business: 'Business Card',
+          call: 'Call',
+          whatsapp: 'WhatsApp',
+          email: 'Email',
+          maps: 'Maps',
+          website: 'Website',
+          phone: 'Phone',
+          office: 'Office Address',
+          address: 'Address',
+          saveVcf: 'Save Contact (.vcf)',
+        },
+        ta: {
+          personal: 'தனிப்பட்ட அட்டை',
+          business: 'வணிக அட்டை',
+          call: 'அழை',
+          whatsapp: 'வாட்ஸ்அப்',
+          email: 'மின்னஞ்சல்',
+          maps: 'வழிகாட்டி',
+          website: 'இணையதளம்',
+          phone: 'தொலைபேசி',
+          office: 'அலுவலக முகவரி',
+          address: 'முகவரி',
+          saveVcf: 'தொடர்பை சேமி (.vcf)',
+        },
+      };
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+        })[c]);
+      }
+
+      function normalizeUrl(raw) {
+        const t = String(raw || '').trim();
+        if (!t) return '';
+        return /^https?:\/\//i.test(t) ? t : 'https://' + t;
+      }
+
+      function initials(name) {
+        const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return 'DC';
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function escapeVCard(v) {
+        return String(v || '')
+          .replace(/\\/g, '\\\\')
+          .replace(/\r?\n/g, '\\n')
+          .replace(/;/g, '\\;')
+          .replace(/,/g, '\\,');
+      }
+
+      function buildVCardText(card) {
+        const lines = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'FN:' + escapeVCard(card.name),
+          'TEL;TYPE=CELL:' + card.mobile.trim(),
+        ];
+        if (card.whatsapp && card.whatsapp.trim() && card.whatsapp.replace(/\D/g, '') !== card.mobile.replace(/\D/g, '')) {
+          lines.push('TEL;TYPE=CELL:' + card.whatsapp.trim());
+        }
+        if (card.companyName) lines.push('ORG:' + escapeVCard(card.companyName));
+        if (card.designation) lines.push('TITLE:' + escapeVCard(card.designation));
+        if (card.email) lines.push('EMAIL;TYPE=INTERNET:' + card.email.trim());
+        if (card.website) lines.push('URL:' + normalizeUrl(card.website));
+        if (card.companyAddress) lines.push('ADR;TYPE=WORK:;;' + escapeVCard(card.companyAddress) + ';;;;');
+        if (card.address) lines.push('ADR;TYPE=HOME:;;' + escapeVCard(card.address) + ';;;;');
+        if (card.whatsapp) lines.push('NOTE:' + escapeVCard('WhatsApp: ' + card.whatsapp));
+        lines.push('END:VCARD');
+        return lines.join('\r\n');
+      }
+
+      async function loadCard() {
+        const root = document.getElementById('root');
+        const params = new URLSearchParams(window.location.search);
+        const cardId = (params.get('id') || '').trim();
+        if (!cardId) {
+          root.innerHTML = '<div class="status-box">Missing visiting card link ID.</div>';
+          return;
+        }
+
+        try {
+          const res = await fetch(
+            'https://dpbpaprfguemwweufeea.supabase.co/functions/v1/public-card?id=' +
+              encodeURIComponent(cardId)
+          );
+          const data = await res.json();
+          if (!res.ok || !data.ok || !data.card) {
+            root.innerHTML = '<div class="status-box">' + esc(data.error || 'Card not found.') + '</div>';
+            return;
+          }
+
+          const card = data.card;
+          const lang = card.cardLang === 'ta' ? 'ta' : 'en';
+          const t = LABELS[lang];
+          const legacyMap = {
+            classic: 'classic',
+            modern: 'modern',
+            minimal: 'minimal',
+            sunset: 'modern',
+            cobalt: 'classic',
+            midnight: 'classic',
+            emerald: 'minimal',
+          };
+          const theme = legacyMap[card.template] || (card.profileType === 'business' ? 'classic' : 'modern');
+
+          root.className = 'shell theme-' + theme;
+          document.title = card.name + ' — Digital Card';
+
+          const role = [card.designation, card.companyName].filter(Boolean).join(' · ');
+          const mapAddr = card.companyAddress || card.address;
+          const waDigits = (card.whatsapp || '').replace(/\D/g, '');
+
+          const pills = [
+            '<a class="action-pill is-call" href="tel:' + esc(card.mobile.replace(/\s+/g, '')) + '">' + esc(t.call) + '</a>',
+            waDigits
+              ? '<a class="action-pill is-wa" href="https://wa.me/' + esc(waDigits) + '" target="_blank" rel="noopener noreferrer">' + esc(t.whatsapp) + '</a>'
+              : '',
+            card.email
+              ? '<a class="action-pill" href="mailto:' + esc(card.email) + '">' + esc(t.email) + '</a>'
+              : '',
+            mapAddr
+              ? '<a class="action-pill" href="https://maps.google.com/?q=' + encodeURIComponent(mapAddr) + '" target="_blank" rel="noopener noreferrer">' + esc(t.maps) + '</a>'
+              : '',
+            card.website
+              ? '<a class="action-pill" href="' + esc(normalizeUrl(card.website)) + '" target="_blank" rel="noopener noreferrer">' + esc(t.website) + '</a>'
+              : '',
+          ].filter(Boolean).join('');
+
+          const detailRows = [
+            '<li><strong>' + esc(t.phone) + '</strong>' + esc(card.mobile) + '</li>',
+            card.whatsapp ? '<li><strong>' + esc(t.whatsapp) + '</strong>' + esc(card.whatsapp) + '</li>' : '',
+            card.email ? '<li><strong>' + esc(t.email) + '</strong>' + esc(card.email) + '</li>' : '',
+            card.website ? '<li><strong>' + esc(t.website) + '</strong>' + esc(card.website) + '</li>' : '',
+            card.companyAddress ? '<li><strong>' + esc(t.office) + '</strong>' + esc(card.companyAddress) + '</li>' : '',
+            card.address ? '<li><strong>' + esc(t.address) + '</strong>' + esc(card.address) + '</li>' : '',
+          ].filter(Boolean).join('');
+
+          const avatarHtml = card.photoUrl
+            ? '<img class="avatar" src="' + esc(card.photoUrl) + '" alt="' + esc(card.name) + '" />'
+            : '<div class="avatar">' + esc(initials(card.name)) + '</div>';
+
+          const heroLines = [
+            '<a href="tel:' + esc(card.mobile.replace(/\s+/g, '')) + '">📱 ' + esc(card.mobile) + '</a>',
+            card.whatsapp ? '<span>💬 WhatsApp: ' + esc(card.whatsapp) + '</span>' : '',
+            card.email ? '<a href="mailto:' + esc(card.email) + '">✉ ' + esc(card.email) + '</a>' : '',
+            card.website ? '<a href="' + esc(normalizeUrl(card.website)) + '" target="_blank" rel="noopener noreferrer">🌐 ' + esc(card.website) + '</a>' : '',
+            mapAddr ? '<a href="https://maps.google.com/?q=' + encodeURIComponent(mapAddr) + '" target="_blank" rel="noopener noreferrer">📍 ' + esc(mapAddr) + '</a>' : '',
+          ].filter(Boolean).join('');
+
+          root.innerHTML =
+            '<div class="hero">' +
+              '<div class="ribbon"></div>' +
+              '<div class="identity">' +
+                avatarHtml +
+                '<div>' +
+                  '<h1>' + esc(card.name) + '</h1>' +
+                  (role ? '<p class="role">' + esc(role) + '</p>' : '') +
+                  '<span class="badge">' + esc(card.profileType === 'business' ? t.business : t.personal) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="card-divider"></div>' +
+              '<div class="hero-lines">' + heroLines + '</div>' +
+            '</div>' +
+            '<div class="body">' +
+              '<div class="actions-grid">' + pills + '</div>' +
+              '<button type="button" class="save-btn" id="saveVcfBtn">' + esc(t.saveVcf) + '</button>' +
+            '</div>';
+
+          document.getElementById('saveVcfBtn').addEventListener('click', () => {
+            const vcf = buildVCardText(card);
+            const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = (card.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'contact') + '.vcf';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          });
+        } catch {
+          root.innerHTML = '<div class="status-box">Could not load visiting card. Please check your connection.</div>';
+        }
+      }
+
+      loadCard();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Digital Visiting Card</title>
+    <style>
+      :root {
+        --ink: #1f2430;
+        --muted: #4b5563;
+        --primary: #9338b2;
+        --bg: #f6f3fa;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+      }
+      .top-bar {
+        height: 6px;
+        background: linear-gradient(115deg, #f8cc4b 0%, #ef7f62 34%, #d7459d 68%, #9435b1 100%);
+      }
+      main {
+        max-width: 760px;
+        margin: 2rem auto;
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 2rem 1.65rem;
+        border: 1px solid #ede9f3;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      }
+      h1 {
+        margin: 0 0 0.35rem;
+        font-size: 1.75rem;
+        line-height: 1.25;
+      }
+      .meta {
+        color: #6b7280;
+        font-size: 0.9rem;
+        margin: 0 0 1.4rem;
+      }
+      h2 {
+        margin: 1.55rem 0 0.5rem;
+        font-size: 1.12rem;
+        color: var(--ink);
+      }
+      h3 {
+        margin: 0.95rem 0 0.35rem;
+        font-size: 0.98rem;
+        color: var(--ink);
+      }
+      p,
+      li {
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+      p {
+        margin: 0 0 0.75rem;
+      }
+      ul {
+        margin: 0.25rem 0 0.85rem;
+        padding-left: 1.25rem;
+      }
+      li {
+        margin-bottom: 0.35rem;
+      }
+      a.inline-link {
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a.inline-link:hover {
+        text-decoration: underline;
+      }
+      a.cta {
+        display: inline-block;
+        margin-top: 0.4rem;
+        padding: 0.68rem 1.3rem;
+        border-radius: 999px;
+        background: linear-gradient(125deg, #e8789a 0%, #b847ad 50%, #6d35b0 100%);
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.92rem;
+      }
+      .contact-box {
+        margin-top: 0.65rem;
+        padding: 0.95rem 1.1rem;
+        border-radius: 16px;
+        background: #faf8fc;
+        border: 1px solid #ede9f3;
+      }
+      code {
+        background: #f3eff8;
+        padding: 0.1rem 0.35rem;
+        border-radius: 6px;
+        font-size: 0.88em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar"></div>
+    <main>
+      <h1>Privacy Policy — Digital Visiting Card</h1>
+      <p class="meta">
+        Developer: <strong>Hasulots / Hasulotstechnologies</strong> · Package ID: <code>com.hasulots.digitalvisitingcard.app</code> · Effective Date: December 3, 2026
+      </p>
+
+      <h2>1. Overview</h2>
+      <p>
+        Digital Visiting Card (published by Hasulots / Hasulotstechnologies) helps users create, store, and share Personal and Business digital visiting cards as PNG images, standard vCard (<code>.vcf</code>) contact files, QR codes, and optional live web links. This Privacy Policy explains what data the app collects, how it is used and stored, when it is shared, and how you can delete your account and data.
+      </p>
+
+      <h2>2. Information We Collect</h2>
+      <h3>a. Account &amp; Authentication Data</h3>
+      <ul>
+        <li>
+          <strong>Email &amp; Password Sign-Up:</strong> Full name, email address, password (handled securely by our authentication backend, Supabase Auth), and optional phone number, company name, and profile photo.
+        </li>
+        <li>
+          <strong>Google Sign-In:</strong> If you sign in with Google, we receive your Google email address, display name, and Google profile photo URL via Google OAuth to create and identify your account.
+        </li>
+        <li>
+          <strong>4-Digit App Lock PIN:</strong> When you create a 4-digit PIN lock inside the app, your plain PIN is never saved or transmitted. Only a salted SHA-256 cryptographic hash of your PIN is saved to your profile and cached locally on your device for quick unlock.
+        </li>
+      </ul>
+
+      <h3>b. Visiting Card &amp; Photo Data</h3>
+      <p>When you create or edit Personal or Business visiting cards, we store the fields you choose to enter:</p>
+      <ul>
+        <li>Full name and mobile number</li>
+        <li>Optional designation, company/organization name, WhatsApp number, email address, website URL, office/company address, personal/home address, preferred card template, and card language</li>
+        <li>Optional profile photo and visiting card photo/logo uploaded by you</li>
+      </ul>
+
+      <h3>c. Local Device Storage</h3>
+      <p>
+        The app uses on-device storage (<code>localStorage</code>) to keep your active sign-in session, cached PIN hash, and optional custom Live Card web host URL. Temporary PNG images and <code>.vcf</code> contact files created when sharing are stored only in the app's cache folder (<code>cache/shared</code>) to hand off to Android's system share sheet.
+      </p>
+
+      <h3>d. Account Deletion Web Requests</h3>
+      <p>
+        If you submit a deletion request on our web account deletion page without signing in (for example, after uninstalling the app), we collect your registered email address and any optional reason you enter strictly to process your deletion request.
+      </p>
+
+      <h2>3. How We Use Your Information</h2>
+      <p>We use your information strictly to:</p>
+      <ul>
+        <li>Authenticate your account and sync your profile and visiting cards across app sessions and devices</li>
+        <li>Generate visiting card images, QR codes, and <code>.vcf</code> contact files when you share</li>
+        <li>Display your visiting card online if you choose to share a Live Card Link</li>
+        <li>Protect in-app access using your 4-digit PIN lock</li>
+        <li>Process account and data deletion requests and respond to support inquiries</li>
+      </ul>
+      <p>We do <strong>not</strong> sell your personal data, rent it, or share it with data brokers.</p>
+
+      <h2>4. How Your Data Is Shared &amp; Third-Party Services</h2>
+      <ul>
+        <li>
+          <strong>User-Initiated Sharing Only:</strong> Your visiting card details are never shared automatically. Only when you tap <strong>Share Image</strong>, <strong>Share .vcf</strong>, or <strong>QR</strong>, the fields filled in on that card (empty optional fields are omitted) are exported to the app you choose (such as WhatsApp or Contacts). If you choose to share an optional <strong>Live Link</strong> (<code>card.html?id=&lt;card-id&gt;</code>), anyone with that unique card link can view that card's details online.
+        </li>
+        <li>
+          <strong>Supabase (Cloud Backend):</strong> User authentication, profile records, saved visiting cards, uploaded profile/card images (stored in the <code>avatars</code> bucket accessible via direct file URLs), and web deletion requests are hosted on Supabase over HTTPS encryption in transit.
+        </li>
+        <li>
+          <strong>Google Sign-In:</strong> Used only when you choose "Continue with Google" to authenticate your account.
+        </li>
+        <li>
+          <strong>No Ads or Tracking SDKs:</strong> Digital Visiting Card contains <strong>no advertisements</strong>, no third-party ad networks, and no third-party analytics or tracking SDKs.
+        </li>
+      </ul>
+
+      <h2>5. Device Permissions</h2>
+      <ul>
+        <li><strong>Internet (<code>INTERNET</code>):</strong> Required to sign in, sync cards, and upload or display card images.</li>
+        <li><strong>Camera (<code>CAMERA</code>, optional):</strong> Requested only at the moment you tap <strong>Take Photo (Camera)</strong> to capture a profile or card photo. Choosing an existing photo uses Android's system gallery photo picker.</li>
+      </ul>
+      <p>Digital Visiting Card does <strong>not</strong> access your location, microphone, SMS, call logs, or phone contacts list.</p>
+
+      <h2>6. Data Retention &amp; Account Deletion</h2>
+      <p>
+        We retain your profile, saved visiting cards, and uploaded images only for as long as your account remains active.
+      </p>
+      <ul>
+        <li>
+          <strong>In-App Deletion:</strong> Open <strong>About &amp; Settings → Delete Account</strong>, type <code>DELETE</code>, and confirm. Your auth account, profile, PIN hash, all saved visiting cards, and uploaded photos are permanently deleted immediately.
+        </li>
+        <li>
+          <strong>Web / Post-Uninstall Deletion:</strong> Use our web deletion page below to delete immediately with Email &amp; Password or submit a deletion request for Google Sign-In accounts, or email <a class="inline-link" href="mailto:support@auth.hasulotstechnologies.com">support@auth.hasulotstechnologies.com</a>.
+        </li>
+      </ul>
+      <a class="cta" href="./delete-account.html">Delete Account or Request Deletion</a>
+
+      <h2>7. Security</h2>
+      <p>
+        All communication between the app and Supabase uses HTTPS/TLS encryption in transit. Database access enforces row-level security (RLS) policies scoped to the signed-in user, and your 4-digit PIN is hashed with salted SHA-256 before storage.
+      </p>
+
+      <h2>8. Children's Privacy</h2>
+      <p>
+        Digital Visiting Card is intended for general and business networking use and is not directed at children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has submitted personal data, please contact us so we can delete it promptly.
+      </p>
+
+      <h2>9. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time. Any updates will be published on this page with an updated effective date.
+      </p>
+
+      <h2>10. Contact Us</h2>
+      <div class="contact-box">
+        <p style="margin-bottom: 0.25rem">
+          <strong>Developer:</strong> Hasulots / Hasulotstechnologies
+        </p>
+        <p style="margin-bottom: 0">
+          <strong>Support Email:</strong>
+          <a class="inline-link" href="mailto:support@auth.hasulotstechnologies.com">support@auth.hasulotstechnologies.com</a>
+        </p>
+      </div>
+    </main>
+  </body>
+</html>
